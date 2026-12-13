@@ -43,6 +43,17 @@ public class TotalDescuentoGlobalTest {
         Assert.assertEquals(0, new BigDecimal("0.92").compareTo(tot.getdPorcDescTotal()));
     }
 
+    /** Sin descuento global dDescGloItem queda null: es el caso de toda factura sin descuento. */
+    @Test
+    public void unItemSinDescuentoGlobalNoRevienta() throws Exception {
+        TgCamItem sinDescuento = item("4000", "3", "0");
+        sinDescuento.getgValorItem().getgValorRestaItem().setdDescGloItem(null);
+
+        TgTotSub tot = totales(sinDescuento, item("3000", "2", "27.6"));
+
+        Assert.assertEquals(0, new BigDecimal("55.2").compareTo(tot.getdTotDescGlotem()));
+    }
+
     private static TgCamItem item(String precio, String cantidad, String descuentoUnitario) {
         TgValorRestaItem resta = new TgValorRestaItem();
         resta.setdDescGloItem(new BigDecimal(descuentoUnitario));
